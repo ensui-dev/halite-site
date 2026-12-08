@@ -9,8 +9,8 @@ describe("dates", () => {
 
   it("tells a date from a placeholder", () => {
     expect(isIsoDate("2026-12-07")).toBe(true);
-    expect(isIsoDate("__VAULT_RELEASE_DATE__")).toBe(false);
+    expect(isIsoDate("__POLICIES_LAST_CHANGED__")).toBe(false);
     expect(isIsoDate("2026-02-30")).toBe(false);
-    expect(() => formatDate("__VAULT_RELEASE_DATE__")).toThrow();
+    expect(() => formatDate("__POLICIES_LAST_CHANGED__")).toThrow();
   });
 });

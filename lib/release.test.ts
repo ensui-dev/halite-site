@@ -6,7 +6,7 @@ const ready: SiteConfig = {
   ...siteConfig,
   contactName: "Test Person",
   contactEmail: "contact@example.net",
-  vaultReleaseDate: "2026-12-20",
+  policiesLastChanged: "2026-12-20",
   cloudflareCookieCheckDone: true,
 };
 
@@ -17,7 +17,7 @@ describe("the release check", () => {
 
   it("fails a release build with every placeholder named", () => {
     const unfilled: SiteConfig = { ...siteConfig, ...PLACEHOLDERS };
-    expect(() => assertReleaseReady(unfilled, { HALITE_SITE_RELEASE: "1" })).toThrow(/__CONTACT_NAME__[\s\S]*__CONTACT_EMAIL__[\s\S]*__VAULT_RELEASE_DATE__/);
+    expect(() => assertReleaseReady(unfilled, { HALITE_SITE_RELEASE: "1" })).toThrow(/__CONTACT_NAME__[\s\S]*__CONTACT_EMAIL__[\s\S]*__POLICIES_LAST_CHANGED__/);
   });
 
   it("fails a release build until the Cloudflare cookie check is done", () => {
@@ -25,7 +25,7 @@ describe("the release check", () => {
   });
 
   it("refuses a release date that isn't YYYY-MM-DD", () => {
-    expect(releaseProblems({ ...ready, vaultReleaseDate: "20 December 2026" })).toEqual([expect.stringMatching(/YYYY-MM-DD/)]);
+    expect(releaseProblems({ ...ready, policiesLastChanged: "20 December 2026" })).toEqual([expect.stringMatching(/YYYY-MM-DD/)]);
   });
 
   it("passes a ready config", () => {

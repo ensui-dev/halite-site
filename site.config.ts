@@ -9,7 +9,7 @@
 export const PLACEHOLDERS = {
   contactName: "__CONTACT_NAME__",
   contactEmail: "__CONTACT_EMAIL__",
-  vaultReleaseDate: "__VAULT_RELEASE_DATE__",
+  policiesLastChanged: "__POLICIES_LAST_CHANGED__",
 } as const;
 
 export type SiteConfig = {
@@ -20,10 +20,11 @@ export type SiteConfig = {
   /** Shown after the name in "Who's responsible" when set (W-SITE-3 (a): "with the country"). */
   contactCountry: string | null;
   /**
-   * Halite Vault's App Store release date, `YYYY-MM-DD`. The Vault policy's "Last changed" date
-   * (and this website's policy, published with it) is this date.
+   * When the policies were last changed, `YYYY-MM-DD`: their "Last changed" date. They were first
+   * published on 2026-12-08, before Halite Vault's release date was set. A later change gets a new
+   * date here, and the earlier text keeps its dated address (site.md §4).
    */
-  vaultReleaseDate: string;
+  policiesLastChanged: string;
   /**
    * Whether the live site has been checked and has no cookies from Cloudflare (site.md §4,
    * the website policy's Cookies line is published only after that check). A release build fails
@@ -45,7 +46,7 @@ export const siteConfig: SiteConfig = {
   contactName: "Mario Ferreira",
   contactEmail: "ensui.dev@gmail.com",
   contactCountry: "Portugal",
-  vaultReleaseDate: PLACEHOLDERS.vaultReleaseDate,
+  policiesLastChanged: "2026-12-08",
   cloudflareCookieCheckDone: false,
   vaultAppStoreUrl: "https://apps.apple.com/app/id6843857491",
   vaultOnAppStore: false,

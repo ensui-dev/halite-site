@@ -21,8 +21,8 @@ not-found page and `/.well-known/security.txt`.
 ## The values in site.config.ts
 
 `site.config.ts` is the only place for the contact name, the contact address, the country and
-Halite Vault's release date (the policies' "Last changed" date). A value that isn't decided yet
-stays a placeholder (`__VAULT_RELEASE_DATE__` until the release date is set), so a normal build and
+the policies' "Last changed" date. A value that isn't decided yet stays a placeholder (like
+`__POLICIES_LAST_CHANGED__`), so a normal build and
 the tests work. A release build refuses them:
 
 ```sh

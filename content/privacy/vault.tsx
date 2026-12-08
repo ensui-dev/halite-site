@@ -108,6 +108,6 @@ export const VAULT_POLICY_DESCRIPTION = "Your accounts and codes stay on your iP
 /** No earlier version yet, so the page has no "Earlier versions" link. */
 export const VAULT_POLICY: PolicyHistory = {
   address: "/privacy/vault",
-  current: { lastChanged: siteConfig.vaultReleaseDate, policy },
+  current: { lastChanged: siteConfig.policiesLastChanged, policy },
   earlier: [],
 };
