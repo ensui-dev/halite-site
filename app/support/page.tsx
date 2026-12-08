@@ -1,10 +1,9 @@
 import { ContactAddress } from "@/components/contact";
 import { pageMetadata } from "@/lib/metadata";
 
-// NOT-IN-SPEC: the description (site.md gives none for this page).
 export const metadata = pageMetadata({
   title: "Support",
-  description: "Support for Halite Vault.",
+  description: "Help with Halite Vault, and the address to write to.",
   path: "/support",
 });
 

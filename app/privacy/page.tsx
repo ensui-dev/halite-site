@@ -1,6 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
 
-// NOT-IN-SPEC: the description (site.md gives none for this page).
 export const metadata = pageMetadata({
   title: "Privacy",
   description: "The privacy policies for Halite Vault and this website.",

@@ -1,7 +1,6 @@
 import { APP_STORE_BADGE } from "@/components/app-store-badge";
 import { pageMetadata } from "@/lib/metadata";
 
-// NOT-IN-SPEC: the description (site.md gives none for this page).
 export const metadata = pageMetadata({
   title: "Licences",
   description: "The fonts and marks this website uses, and their licences.",

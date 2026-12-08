@@ -1,20 +1,15 @@
 import { ContactAddress } from "@/components/contact";
 import { siteConfig } from "@/site.config";
 
-/*
- * The fixed sections whose wording site.md §4 calls "the template's fixed wording" but doesn't
- * write out ("Your rights" and "Who's responsible"). The lines marked NOT-IN-SPEC are a minimal
- * draft from the template table (access, correction, deletion, complaint to a data protection
- * authority; the controller and the address, W-SITE-2, W-SITE-3). They need web UX's wording and
- * the owner's approval before release.
- */
+/* The template's fixed wording for "Your rights" and "Who's responsible" (site.md §4, "Fixed wording"). */
 
-/** NOT-IN-SPEC: draft wording for "Your rights". */
-export function Rights() {
+/** "Your rights", for what the policy covers ("Halite Vault", "this website"). */
+export function Rights({ subject }: { subject: string }) {
   return (
     <p>
-      You can ask us for a copy of your data, and to correct or delete it, by writing to <ContactAddress />. You can also complain to a data
-      protection authority.
+      You can ask us for a copy of what we hold about you, and ask us to correct or delete it, by writing to the address under{" "}
+      <a href="#contact">Who's responsible and how to reach them</a>. We hold nothing about you from {subject}, so there's nothing for us
+      to send, correct or delete. You can also complain to a data protection authority.
     </p>
   );
 }

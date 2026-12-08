@@ -92,7 +92,7 @@ const policy: Policy = {
       about you from Halite Vault, so there's nothing for us to delete.
     </p>
   ),
-  rights: <Rights />,
+  rights: <Rights subject="Halite Vault" />,
   changes: (
     <p>
       {CHANGES_FIRST} If a change affects what Halite Vault sends anywhere, this page describes it before the version that makes it is

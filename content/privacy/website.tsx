@@ -19,8 +19,7 @@ const policy: Policy = {
   ),
   whatItKeeps: {
     heading: "What this website keeps, and where",
-    // NOT-IN-SPEC: the one line for a section that doesn't apply (site.md §4 layout); needs approval.
-    body: <p>Nothing. This website doesn't store anything about you in your browser.</p>,
+    body: <p>Nothing. This website doesn't store anything in your browser.</p>,
   },
   whatWeReceive: (
     <p>
@@ -36,9 +35,8 @@ const policy: Policy = {
     </p>
   ),
   specific: [{ id: "cookies", heading: "Cookies", body: <p>This website doesn't set any cookies.</p> }],
-  // NOT-IN-SPEC: site.md says only "deleting: nothing held by us"; worded as the Vault policy's last sentence.
   deleting: <p>We hold nothing about you from this website, so there's nothing for us to delete.</p>,
-  rights: <Rights />,
+  rights: <Rights subject="this website" />,
   changes: <p>{CHANGES_FIRST}</p>,
   contact: <Responsible />,
 };
