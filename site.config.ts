@@ -1,9 +1,9 @@
 /**
  * The site's values that aren't the design's to give: who is responsible, where to write, and the
- * dates. This is the only place they live (site.md W-SITE-2, W-SITE-3: the owner's personal data
- * isn't kept in the design repository, and is filled in here for a release build).
+ * dates. This is the only place they live (site.md W-SITE-2, W-SITE-3: the owner's details aren't
+ * kept in the design repository; the owner gave them for this site on 2026-12-08).
  *
- * The `__…__` placeholders let a normal build and the tests run. A release build
+ * A value that isn't decided yet stays a `__…__` placeholder, so a normal build and the tests run. A release build
  * (`HALITE_SITE_RELEASE=1 pnpm build`) fails while any placeholder is left (lib/release.ts).
  */
 export const PLACEHOLDERS = {
@@ -42,9 +42,9 @@ export type SiteConfig = {
 };
 
 export const siteConfig: SiteConfig = {
-  contactName: PLACEHOLDERS.contactName,
-  contactEmail: PLACEHOLDERS.contactEmail,
-  contactCountry: null,
+  contactName: "Mario Ferreira",
+  contactEmail: "ensui.dev@gmail.com",
+  contactCountry: "Portugal",
   vaultReleaseDate: PLACEHOLDERS.vaultReleaseDate,
   cloudflareCookieCheckDone: false,
   vaultAppStoreUrl: "https://apps.apple.com/app/id6843857491",

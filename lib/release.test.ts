@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { siteConfig, type SiteConfig } from "../site.config.ts";
+import { PLACEHOLDERS, siteConfig, type SiteConfig } from "../site.config.ts";
 import { assertReleaseReady, placeholdersInText, releaseProblems } from "./release.ts";
 
 const ready: SiteConfig = {
@@ -16,7 +16,8 @@ describe("the release check", () => {
   });
 
   it("fails a release build with every placeholder named", () => {
-    expect(() => assertReleaseReady(siteConfig, { HALITE_SITE_RELEASE: "1" })).toThrow(/__CONTACT_NAME__[\s\S]*__CONTACT_EMAIL__[\s\S]*__VAULT_RELEASE_DATE__/);
+    const unfilled: SiteConfig = { ...siteConfig, ...PLACEHOLDERS };
+    expect(() => assertReleaseReady(unfilled, { HALITE_SITE_RELEASE: "1" })).toThrow(/__CONTACT_NAME__[\s\S]*__CONTACT_EMAIL__[\s\S]*__VAULT_RELEASE_DATE__/);
   });
 
   it("fails a release build until the Cloudflare cookie check is done", () => {
