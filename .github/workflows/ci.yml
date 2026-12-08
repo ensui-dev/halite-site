@@ -20,6 +20,12 @@ jobs:
   site:
     name: site (types, lint, tests, audit, static build, pages in a browser)
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Microsoft's Playwright image already has Chromium and its system packages, so nothing is
+    # downloaded or installed with apt. Its tag must match @playwright/test in the lockfile; the
+    # step after the install checks it. Pinned by digest.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
@@ -32,12 +38,16 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: The Playwright image matches the lockfile's Playwright
+        run: |
+          want=$(node -p "require('@playwright/test/package.json').version")
+          grep -q "mcr.microsoft.com/playwright:v$want-noble@sha256:" .github/workflows/ci.yml \
+            || { echo "::error::ci.yml's Playwright image isn't v$want-noble: update its tag and digest"; exit 1; }
       - run: pnpm check
       # Fails on high or critical advisories; also runs weekly with the schedule.
       - run: pnpm audit --audit-level high
       # The static export, then the _headers file with each page's CSP.
       - run: pnpm build
-      # Every page in Chromium: no CSP violations, no cookies or storage, works without
-      # JavaScript, axe in light and dark.
-      - run: pnpm exec playwright install --with-deps chromium
+      # Every page in Chromium (from the image): no CSP violations, no cookies or storage, works
+      # without JavaScript, axe in light and dark.
       - run: pnpm e2e
