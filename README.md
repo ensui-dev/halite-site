@@ -64,8 +64,11 @@ earlier version, with `generateStaticParams` from `earlier`. Its address is
 
 ## Assets
 
-- `public/marks/`: the working marks from the design workspace (`web/proposals/marks/working/svg`).
-- `public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: made from the suite mark by
-  `scripts/render-icons.sh`.
+- The working marks (the salt cube, D25 as amended 2026-12-08) come from the design workspace's
+  `web/proposals/marks/working/`, copied as they are:
+  - `public/favicon.svg`, `favicon-32.png`, `favicon-16.png`, `apple-touch-icon.png`: the suite's
+    `web/halite-favicon.svg`, `-32.png`, `-16.png` and `halite-apple-touch-icon.png`;
+  - the top bar's suite mark: `web/halite-mark.svg`, inlined in `components/mark.tsx`;
+  - `public/marks/`: Vault's colour art for its section (`svg/vault-icon.svg`, `-dark.svg`).
 - `public/og-image.png`: the link-preview image from the design workspace (`web/site-assets`).
 - The App Store badge (Apple's artwork, `public/badges/`) shows once `vaultOnAppStore` is true in `site.config.ts`, after Halite Vault is on sale.

@@ -1,4 +1,4 @@
-import { Mark } from "./mark";
+import { SuiteMark } from "./mark";
 import styles from "./top-bar.module.css";
 
 /**
@@ -10,7 +10,7 @@ export function TopBar() {
   return (
     <header className={styles.bar}>
       <a className={styles.home} href="/">
-        <Mark app="halite" size="bar" />
+        <SuiteMark />
         <span className="title-row">Halite</span>
       </a>
       <nav className={styles.nav} aria-label="Site">

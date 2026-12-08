@@ -3,6 +3,9 @@
 /* The self-hosted font file (layout.tsx) under the family the tokens use. */
 :root {
   --halite-font-sans: var(--site-font-sans), system-ui, sans-serif;
+  /* The suite mark's colour (the design's marks README, "Mark colours": #173142 light, #c4dff3
+     dark) is the shared action ink, which the suite uses for having no accent (D1). */
+  --site-mark-ink: var(--halite-color-action-primary);
 }
 
 html {

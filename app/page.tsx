@@ -1,5 +1,5 @@
 import { AppStoreBadge } from "@/components/app-store-badge";
-import { Mark } from "@/components/mark";
+import { AppMark } from "@/components/mark";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
@@ -16,7 +16,7 @@ export default function Home() {
 
       <section id="vault" className={styles.app} aria-labelledby="vault-heading">
         <div className={styles.head}>
-          <Mark app="vault" size="section" />
+          <AppMark app="vault" />
           <div>
             <h2 id="vault-heading" className="title-section">
               Halite Vault
