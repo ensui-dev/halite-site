@@ -1,0 +1,100 @@
+/* The site's page basics, after the tokens, type.css and @halite/ui's base.css. */
+
+/* The self-hosted font file (layout.tsx) under the family the tokens use. */
+:root {
+  --halite-font-sans: var(--site-font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-block-start: var(--halite-space-scale-4);
+}
+
+/* The suite has no accent (D1): focus uses the shared action ink. */
+:focus-visible {
+  outline-color: var(--halite-color-action-primary);
+}
+
+a {
+  color: var(--halite-color-action-primary);
+  text-underline-offset: 0.15em;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--halite-space-scale-2);
+  inset-block-start: calc(-1 * var(--halite-size-layout-bar));
+  z-index: 10;
+  padding: var(--halite-space-inset-control-block) var(--halite-space-inset-control-inline);
+  border-radius: var(--halite-radius-control);
+  background: var(--halite-color-surface-overlay);
+  color: var(--halite-color-text-default);
+}
+
+.skip-link:focus {
+  inset-block-start: var(--halite-space-scale-2);
+}
+
+/* Reading width 72ch (type.md rule 4; site.md §4). */
+.page {
+  box-sizing: content-box;
+  max-inline-size: 72ch;
+  margin-inline: auto;
+  padding: var(--halite-space-scale-10) var(--halite-space-gutter-compact) 0;
+}
+
+.page:focus {
+  outline: none;
+}
+
+.page h1 {
+  margin-block: 0 var(--halite-space-stack);
+}
+
+.page h2 {
+  margin-block: var(--halite-space-section) var(--halite-space-stack);
+}
+
+.page p,
+.page ul,
+.page ol {
+  margin-block: 0 var(--halite-space-stack);
+}
+
+@media (min-width: 37.5rem) {
+  .page {
+    padding-inline: var(--halite-space-gutter-medium);
+  }
+}
+
+/* Policies print cleanly: no top bar, links followed by their addresses (site.md §2). */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .skip-link {
+    display: none;
+  }
+
+  .page {
+    max-inline-size: none;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a[href^="/"]::after {
+    content: " (https://halite.sh" attr(href) ")";
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+  }
+}

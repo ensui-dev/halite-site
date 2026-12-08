@@ -1,0 +1,15 @@
+// halite.sh on Cloudflare Workers static assets: files only, no Worker script (site.md F-5).
+// `pnpm build` writes out/, including out/_headers (CSP and security headers per page).
+{
+  "name": "halite-site",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./out",
+    // /privacy serves privacy.html; /privacy/ and /privacy.html redirect to /privacy.
+    "html_handling": "drop-trailing-slash",
+    // Any other address gets out/404.html with status 404.
+    "not_found_handling": "404-page"
+  },
+  // No Workers Logs, Logpush or analytics of ours (site.md F-5, the website policy).
+  "observability": { "enabled": false }
+}

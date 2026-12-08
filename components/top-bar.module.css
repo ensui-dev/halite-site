@@ -1,0 +1,61 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--halite-space-inline);
+  min-block-size: var(--halite-size-layout-bar);
+  padding-inline: var(--halite-space-gutter-compact);
+  border-block-end: 1px solid var(--halite-color-border-subtle);
+  background: var(--halite-color-surface-raised);
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--halite-space-inline);
+  min-block-size: var(--halite-size-target-web);
+  color: var(--halite-color-text-default);
+  text-decoration: none;
+}
+
+.nav {
+  display: none;
+  gap: var(--halite-space-scale-6);
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--halite-size-target-web);
+  color: var(--halite-color-action-primary);
+  text-decoration: none;
+}
+
+.home:hover span,
+.nav a:hover {
+  text-decoration: underline;
+}
+
+/* Medium windows and wider (600 px, space.md). */
+@media (min-width: 37.5rem) {
+  .bar {
+    padding-inline: var(--halite-space-gutter-medium);
+  }
+
+  .nav {
+    display: flex;
+  }
+}
+
+@media (min-width: 52.5rem) {
+  .bar {
+    padding-inline: var(--halite-space-gutter-expanded);
+  }
+}
+
+/* Policies print without the top bar (site.md §2). */
+@media print {
+  .bar {
+    display: none;
+  }
+}

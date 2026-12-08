@@ -1,0 +1,54 @@
+.lead {
+  color: var(--halite-color-text-muted);
+  font-size: var(--halite-type-title-section-size);
+  line-height: var(--halite-type-title-section-line-height);
+}
+
+/* Each app's section uses that app's mark and accent (site.md §2). */
+.app {
+  margin-block-start: var(--halite-space-scale-10);
+  padding: var(--halite-space-inset-panel-roomy);
+  border: 1px solid var(--halite-color-border-subtle);
+  border-block-start: var(--halite-space-scale-1) solid var(--halite-color-app-vault-accent);
+  border-radius: var(--halite-radius-container);
+  background: var(--halite-color-surface-raised);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--halite-space-scale-4);
+  margin-block-end: var(--halite-space-scale-4);
+}
+
+.head h2 {
+  margin: 0;
+}
+
+.head p {
+  margin: 0;
+  color: var(--halite-color-text-muted);
+}
+
+.points {
+  padding-inline-start: var(--halite-space-scale-5);
+}
+
+.points li + li {
+  margin-block-start: var(--halite-space-scale-1);
+}
+
+.requires {
+  color: var(--halite-color-text-muted);
+  font-size: var(--halite-type-detail-size);
+  line-height: var(--halite-type-detail-line-height);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--halite-space-scale-2) var(--halite-space-scale-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

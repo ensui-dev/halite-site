@@ -1,0 +1,73 @@
+.policy > h1 {
+  margin: 0;
+}
+
+.meta {
+  margin-block: var(--halite-space-scale-2) var(--halite-space-section);
+  color: var(--halite-color-text-muted);
+}
+
+.archived {
+  margin-block: 0 var(--halite-space-scale-6);
+  padding: var(--halite-space-inset-panel-compact);
+  border-radius: var(--halite-radius-container);
+  background: var(--halite-color-info-subtle);
+  color: var(--halite-color-info-subtle-on);
+}
+
+.archived a {
+  color: inherit;
+}
+
+/* "In short": a bordered panel, not a notice, no icon (site.md §4). */
+.summary {
+  padding: var(--halite-space-inset-panel-roomy);
+  border: 1px solid var(--halite-color-border-strong);
+  border-radius: var(--halite-radius-container);
+  background: var(--halite-color-surface-raised);
+}
+
+.summary h2,
+.toc h2,
+.section h2 {
+  margin: 0 0 var(--halite-space-stack);
+}
+
+.summary p {
+  margin: 0;
+}
+
+.toc {
+  margin-block: var(--halite-space-section);
+}
+
+.toc ol {
+  margin: 0;
+  padding-inline-start: var(--halite-space-scale-6);
+}
+
+.toc li {
+  padding-block: var(--halite-space-scale-0-5);
+}
+
+.section {
+  margin-block-start: var(--halite-space-section);
+}
+
+.section p {
+  margin-block: 0 var(--halite-space-stack);
+}
+
+@media print {
+  .toc {
+    display: none;
+  }
+
+  .summary {
+    break-inside: avoid;
+  }
+
+  .section h2 {
+    break-after: avoid;
+  }
+}

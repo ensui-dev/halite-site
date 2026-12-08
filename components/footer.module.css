@@ -1,0 +1,36 @@
+.footer {
+  margin-block-start: var(--halite-space-scale-16);
+  padding: var(--halite-space-scale-6) var(--halite-space-gutter-compact);
+  border-block-start: 1px solid var(--halite-color-border-subtle);
+  color: var(--halite-color-text-muted);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--halite-space-scale-2) var(--halite-space-scale-6);
+  margin: 0 auto;
+  padding: 0;
+  max-inline-size: 72ch;
+  list-style: none;
+}
+
+/* The list keeps the body size so its 72ch lines up with the page; the items are detail size. */
+.list li {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--halite-size-target-web);
+  font-size: var(--halite-type-detail-size);
+  line-height: var(--halite-type-detail-line-height);
+}
+
+.list a {
+  color: var(--halite-color-action-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 37.5rem) {
+  .footer {
+    padding-inline: var(--halite-space-gutter-medium);
+  }
+}

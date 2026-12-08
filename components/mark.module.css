@@ -1,0 +1,20 @@
+.picture {
+  display: block;
+  flex: none;
+}
+
+.mark {
+  display: block;
+}
+
+.bar {
+  inline-size: var(--halite-size-control-compact);
+  block-size: var(--halite-size-control-compact);
+  border-radius: var(--halite-radius-control);
+}
+
+.section {
+  inline-size: var(--halite-space-scale-16);
+  block-size: var(--halite-space-scale-16);
+  border-radius: var(--halite-radius-container);
+}
