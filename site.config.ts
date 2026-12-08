@@ -30,6 +30,13 @@ export type SiteConfig = {
    * while this is false.
    */
   cloudflareCookieCheckDone: boolean;
+  /** Halite Vault's App Store page (Apple ID 6843857491). */
+  vaultAppStoreUrl: string;
+  /**
+   * Whether Halite Vault is on sale on the App Store. Until then its page says "not available", so
+   * the badge isn't shown (principle 4: no link to something that isn't there).
+   */
+  vaultOnAppStore: boolean;
   /** The site's own address, for link previews and security.txt. */
   origin: string;
 };
@@ -40,5 +47,7 @@ export const siteConfig: SiteConfig = {
   contactCountry: null,
   vaultReleaseDate: PLACEHOLDERS.vaultReleaseDate,
   cloudflareCookieCheckDone: false,
+  vaultAppStoreUrl: "https://apps.apple.com/app/id6843857491",
+  vaultOnAppStore: false,
   origin: "https://halite.sh",
 };

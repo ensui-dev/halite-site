@@ -68,4 +68,4 @@ earlier version, with `generateStaticParams` from `earlier`. Its address is
 - `public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: made from the suite mark by
   `scripts/render-icons.sh`.
 - `public/og-image.png`: the link-preview image from the design workspace (`web/site-assets`).
-- The App Store badge is pending: `components/app-store-badge.tsx` says how to add it.
+- The App Store badge (Apple's artwork, `public/badges/`) shows once `vaultOnAppStore` is true in `site.config.ts`, after Halite Vault is on sale.

@@ -32,8 +32,11 @@ export default function Licences() {
       {APP_STORE_BADGE ? (
         <>
           <h2 className="title-section">Download on the App Store badge</h2>
-          {/* TODO(badge): Apple's terms for the badge, with a link to them. */}
-          <p>Apple's artwork, used as Apple's badge guidelines say.</p>
+          <p>
+            Apple's artwork, used as{" "}
+            <a href="https://developer.apple.com/app-store/marketing/guidelines/">Apple's App Store marketing guidelines</a> say. App
+            Store and the Apple logo are trademarks of Apple Inc.
+          </p>
         </>
       ) : null}
     </>

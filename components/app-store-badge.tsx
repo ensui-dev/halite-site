@@ -1,15 +1,15 @@
+import { siteConfig } from "@/site.config";
+
 /**
- * TODO(badge): Apple's "Download on the App Store" badge (site.md §3, phase 1).
- *
- * PENDING. The badge is Apple's artwork: it's added unaltered and self-hosted from Apple's own
- * download (developer.apple.com, App Store marketing guidelines), with Halite Vault's App Store
- * link, by someone who has accepted Apple's terms. Then:
- *   1. put the file in public/badges/ and set APP_STORE_BADGE below;
- *   2. the Licences page lists it with Apple's terms (app/licences/page.tsx reads APP_STORE_BADGE).
- * Until then this renders nothing, in every build: there's no address for something that isn't
- * there (principle 4), and nothing says "coming soon".
+ * Apple's "Download on the App Store" badge (site.md §3, phase 1): Apple's artwork, unaltered and
+ * self-hosted (public/badges/, downloaded from developer.apple.com's App Store marketing
+ * guidelines), linking to Halite Vault's App Store page. Shown only once Vault is on sale
+ * (`vaultOnAppStore` in site.config.ts); until then this renders nothing, and the Licences page
+ * doesn't list it.
  */
-export const APP_STORE_BADGE: { src: string; href: string; width: number; height: number } | null = null;
+export const APP_STORE_BADGE: { src: string; href: string; width: number; height: number } | null = siteConfig.vaultOnAppStore
+  ? { src: "/badges/download-on-the-app-store.svg", href: siteConfig.vaultAppStoreUrl, width: 120, height: 40 }
+  : null;
 
 export function AppStoreBadge() {
   if (!APP_STORE_BADGE) return null;
