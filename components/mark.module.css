@@ -7,10 +7,22 @@
   display: block;
 }
 
+/* The suite's small drawing, 24 px, in the mark colour (no tile: the cube is the mark). */
 .bar {
-  inline-size: var(--halite-size-control-compact);
-  block-size: var(--halite-size-control-compact);
-  border-radius: var(--halite-radius-control);
+  display: block;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.ink {
+  fill: var(--site-mark-ink);
+}
+
+@media (forced-colors: active) {
+  .ink {
+    fill: CanvasText;
+  }
 }
 
 .section {
