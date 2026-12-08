@@ -14,16 +14,19 @@ export function Rights({ subject }: { subject: string }) {
   );
 }
 
-/** "Who's responsible and how to reach them": the name (and country, if set) and the address. */
+/** "Who's responsible and how to reach them": the name (and country, if set), the address, and how long messages are kept. */
 export function Responsible() {
   const { contactName, contactCountry } = siteConfig;
   return (
-    <p>
-      {contactName}
-      {contactCountry ? `, ${contactCountry}` : null}
-      <br />
-      <ContactAddress />
-    </p>
+    <>
+      <p>
+        {contactName}
+        {contactCountry ? `, ${contactCountry}` : null}
+        <br />
+        <ContactAddress />
+      </p>
+      <p>If you write to us, we keep your message and address only to answer you, and delete them within 12 months.</p>
+    </>
   );
 }
 
