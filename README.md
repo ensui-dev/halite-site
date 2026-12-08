@@ -18,12 +18,12 @@ not-found page and `/.well-known/security.txt`.
   font (Atkinson Hyperlegible Next, Latin, variable) is self-hosted from `fonts/`
   (`fonts/SOURCE`); its licence is served at `/licences/OFL.txt`.
 
-## The values that aren't in this repository
+## The values in site.config.ts
 
-`site.config.ts` is the only place for the contact name, the contact address, the country (if
-used) and Halite Vault's release date (the policies' "Last changed" date). It ships with the
-placeholders `__CONTACT_NAME__`, `__CONTACT_EMAIL__` and `__VAULT_RELEASE_DATE__`, so a normal build
-and the tests work. A release build refuses them:
+`site.config.ts` is the only place for the contact name, the contact address, the country and
+Halite Vault's release date (the policies' "Last changed" date). A value that isn't decided yet
+stays a placeholder (`__VAULT_RELEASE_DATE__` until the release date is set), so a normal build and
+the tests work. A release build refuses them:
 
 ```sh
 HALITE_SITE_RELEASE=1 pnpm build
