@@ -10,6 +10,8 @@
     // Any other address gets out/404.html with status 404.
     "not_found_handling": "404-page"
   },
+  // Served at halite.sh itself; deploying attaches the domain and its DNS record.
+  "routes": [{ "pattern": "halite.sh", "custom_domain": true }],
   // No Workers Logs, Logpush or analytics of ours (site.md F-5, the website policy).
   "observability": { "enabled": false }
 }

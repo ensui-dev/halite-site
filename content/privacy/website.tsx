@@ -46,6 +46,6 @@ export const WEBSITE_POLICY_DESCRIPTION = "This website sets no cookies and has 
 /** Published with the site, which ships with the Vault policy (site.md §3, phase 1). */
 export const WEBSITE_POLICY: PolicyHistory = {
   address: "/privacy/website",
-  current: { lastChanged: siteConfig.vaultReleaseDate, policy },
+  current: { lastChanged: siteConfig.policiesLastChanged, policy },
   earlier: [],
 };

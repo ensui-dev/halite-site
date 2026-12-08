@@ -11,9 +11,9 @@ export function releaseProblems(config: SiteConfig): string[] {
       problems.push(`site.config.ts: ${key} is still the placeholder ${value}`);
     }
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(config.vaultReleaseDate) || Number.isNaN(Date.parse(config.vaultReleaseDate))) {
-    if (!PLACEHOLDER_STRINGS.includes(config.vaultReleaseDate)) {
-      problems.push(`site.config.ts: vaultReleaseDate must be YYYY-MM-DD, not ${config.vaultReleaseDate}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(config.policiesLastChanged) || Number.isNaN(Date.parse(config.policiesLastChanged))) {
+    if (!PLACEHOLDER_STRINGS.includes(config.policiesLastChanged)) {
+      problems.push(`site.config.ts: policiesLastChanged must be YYYY-MM-DD, not ${config.policiesLastChanged}`);
     }
   }
   if (!config.cloudflareCookieCheckDone) {
